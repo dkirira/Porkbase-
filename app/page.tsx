@@ -10,50 +10,85 @@ const BUSINESS = {
   name: "J.S. KING'EERO PORK CENTRE",
   phonePrimary: "0715950553",
   phoneSecondary: "0712875823",
-  glovoUrl: "",
+  glovoUrl: "https://glovoapp.com/en/ke/nairobi/stores/js-inn-kingeero-pork-centre-nbo",
   mapsUrl: "",
   whatsappNumber: "254715950553",
 };
 
 const menuGroups = [
   {
-    title: "Pork favourites",
+    title: "Main Courses",
     icon: Beef,
     items: [
-      ["Pork fry + chips mix", "KSh 250"],
-      ["Pork fry + mukimo", "KSh 230*"],
-      ["Pork fry + ugali", "KSh 230"],
-      ["Pork fry (plain)", "KSh 200"],
+      ["Pork dry Fry", "KSh 1,550"],
+      ["Chicken Choma", "KSh 1,550"],
+      ["Pork wet Fry", "KSh 775"],
+      ["Beef", "KSh 770"],
+      ["Fish Tilapia plain", "KSh 560"],
+      ["Chicken (Wet fry)", "KSh 420"],
+      ["Chapo + Beans", "KSh 355"],
+      ["Ugali Omena", "KSh 250"],
+      ["Ugali Greens", "KSh 210"],
+      ["Matumbo", "KSh 210"],
+      ["Pork Wrap", "KSh 140"],
     ],
   },
   {
-    title: "Kenyan plates",
-    icon: Utensils,
-    items: [
-      ["Beef + ugali", "KSh 230"],
-      ["Beef (plain)", "KSh 200"],
-      ["Matumbo (plain)", "KSh 100"],
-      ["Ugali + omena", "KSh 100"],
-      ["Ugali + greens", "KSh 80"],
-      ["Beans (plain)", "KSh 50"],
-      ["Chapo (plain)", "KSh 25"],
-    ],
-  },
-  {
-    title: "Quick bites & more",
+    title: "Pork centre Specialty",
     icon: Flame,
     items: [
-      ["Chips", "KSh 70"],
-      ["Kebabs", "KSh 80"],
-      ["Pork wrap", "KSh 80"],
-      ["Sausage", "KSh 50"],
-      ["Mukimo", "KSh 50"],
-      ["Smokies", "KSh 40"],
-      ["Samosa", "KSh 30"],
-      ["Tea", "KSh 30"],
-      ["Special tea", "KSh 50"],
-      ["Toast mayai", "KSh 25"],
-      ["Half cake", "KSh 25"],
+      ["Kuku Bahati", "KSh 3,800"],
+      ["1/2 Kg Pork Choma Mix", "KSh 1,050"],
+      ["1/2 Kg Pork Vuruga", "KSh 985"],
+      ["1/2 Pork Choma", "KSh 985"],
+    ],
+  },
+  {
+    title: "Starters",
+    icon: Utensils,
+    items: [
+      ["Kebab", "KSh 140"],
+      ["Samosa", "KSh 85"],
+      ["Sausage", "KSh 85"],
+      ["Smokie", "KSh 70"],
+      ["Toast mayai", "KSh 60"],
+    ],
+  },
+  {
+    title: "Combos",
+    icon: Star,
+    items: [
+      ["Mega Platter", "KSh 5,140"],
+      ["Family Platter", "KSh 3,590"],
+      ["2 in 1 Platter", "KSh 2,600"],
+    ],
+  },
+  {
+    title: "Side Dishes",
+    icon: Utensils,
+    items: [
+      ["Bhajia", "KSh 255"],
+      ["Chips Masala", "KSh 250"],
+      ["Rice plain", "KSh 210"],
+      ["Chips", "KSh 200"],
+      ["Mukimo", "KSh 140"],
+      ["Ugali plain", "KSh 85"],
+      ["Greens", "KSh 85"],
+      ["Chapo plain", "KSh 60"],
+    ],
+  },
+  {
+    title: "Pastries",
+    icon: Flame,
+    items: [
+      ["Mandazi", "KSh 40"],
+    ],
+  },
+  {
+    title: "Beverages",
+    icon: Star,
+    items: [
+      ["Special Tea Masala", "KSh 90"],
     ],
   },
 ];
@@ -100,7 +135,7 @@ export default function Home() {
         </div>
         {menuOpen && <nav className="mobile-nav-panel" aria-label="Mobile navigation">
           {navItems.map(([label, href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}
-          <a href="#glovo" onClick={() => setMenuOpen(false)}>Find us on Glovo ↗</a>
+          <a href={BUSINESS.glovoUrl} target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)}>Find us on Glovo ↗</a>
         </nav>}
       </header>
 
@@ -147,7 +182,7 @@ export default function Home() {
             <div className="section-heading">
               <span className="eyebrow">Straight from our kitchen</span>
               <h2>A menu full of feel-good flavour.</h2>
-              <p>From pork fry and mukimo to quick bites and Kenyan classics, take a look at some of the favourites on our menu.</p>
+              <p>Explore the full menu and current prices from our online Glovo store.</p>
             </div>
             <div className="menu-grid">
               {menuGroups.map((group) => {
@@ -160,7 +195,7 @@ export default function Home() {
                 </article>;
               })}
             </div>
-            <p className="menu-footnote">*A few menu prices and selected items are being confirmed. Please contact the centre for the latest menu and prices. Prices shown in KSh are provisional pending confirmation.</p>
+            <p className="menu-footnote">Prices match our Glovo menu and may change there without notice.</p>
           </div>
         </section>
 
@@ -179,7 +214,7 @@ export default function Home() {
             <div>
               <span className="glovo-mark"><Bike size={19} /> GLOVO</span>
               <h2>Your next plate is calling.</h2>
-              <p>Want to order? Visit our Glovo listing to see availability and delivery options.</p>
+              <p>Want to order? Open our Glovo store to see availability and delivery options.</p>
             </div>
             <GlovoButton />
           </div>
