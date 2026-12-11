@@ -37,7 +37,8 @@ button { font: inherit; }
 .header-inner { height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand { display: flex; align-items: center; gap: 11px; min-width: 205px; }
 .brand-mark { display: block; width: 56px; height: 56px; border-radius: 4px; object-fit: cover; }
-.brand-name { display: block; font-size: 12px; font-weight: 800; letter-spacing: .06em; line-height: 1.25; }
+.brand-name { display: block; font-size: 13px; font-weight: 800; letter-spacing: .02em; line-height: 1.25; }
+.brand-name b { color: var(--red); font-size: 15px; }
 .brand-tag { display: block; color: var(--muted); font-size: 9px; letter-spacing: .16em; margin-top: 4px; text-transform: uppercase; }
 .nav { display: flex; align-items: center; gap: 27px; font-size: 12px; font-weight: 700; }
 .nav a:not(.btn) { color: #514a43; }

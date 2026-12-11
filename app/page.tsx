@@ -124,6 +124,7 @@ export default function Home() {
         <div className="container header-inner">
           <a className="brand" href="#home" aria-label="J.S. King'eero Pork Centre home">
             <Image className="brand-mark" src="/logo.jpg" alt="J.S. King'eero Pork Centre logo" width={56} height={56} priority />
+            <span className="brand-name"><b>JS INN</b><br />King'eero Pork Center</span>
           </a>
           <nav className="nav" aria-label="Main navigation">
             {navItems.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
