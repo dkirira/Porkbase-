@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import {
   ArrowDown, ArrowRight, Beef, Bike, Clock3, Flame, MapPin, Menu as MenuIcon,
   Phone, Utensils, Wallet, X, MessageCircle, Star
@@ -122,8 +123,7 @@ export default function Home() {
       <header className="site-header">
         <div className="container header-inner">
           <a className="brand" href="#home" aria-label="J.S. King'eero Pork Centre home">
-            <span className="brand-mark">JS</span>
-            <span><span className="brand-name">J.S. KING'EERO<br />PORK CENTRE</span><span className="brand-tag">Good food · Great taste</span></span>
+            <Image className="brand-mark" src="/logo.jpg" alt="J.S. King'eero Pork Centre logo" width={56} height={56} priority />
           </a>
           <nav className="nav" aria-label="Main navigation">
             {navItems.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
